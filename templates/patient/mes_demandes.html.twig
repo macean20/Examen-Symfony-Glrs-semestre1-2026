@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Demande RDV{% endblock %}
+
+{% block body %}
+<div class="container">
+    <h1>📋 Demande de Rendez-vous</h1>
+
+    <div class="info-box">
+        <p><strong>Route Symfony :</strong> /demande-rdv → PatientController::nouvelleDemande()</p>
+    </div>
+
+    <form method="post">
+        <h2>Informations Patient</h2>
+
+        <div class="form-group">
+            <label>Nom *</label>
+            <input type="text" name="nom" placeholder="Ex: Diop" required>
+        </div>
+
+        <div class="form-group">
+            <label>Prénom *</label>
+            <input type="text" name="prenom" placeholder="Ex: Amadou" required>
+        </div>
+
+        <div class="form-group">
+            <label>Téléphone *</label>
+            <input type="tel" name="telephone" placeholder="Ex: 770000001" required>
+        </div>
+
+        <div class="form-group">
+            <label>Adresse</label>
+            <input type="text" name="adresse" placeholder="Ex: Dakar, Plateau">
+        </div>
+
+        <h2 style="margin-top: 30px;">Détails de la Demande</h2>
+
+        <div class="form-group">
+            <label>Spécialité *</label>
+            <select name="specialite" required>
+                <option value="">-- Choisir --</option>
+                <option value="GENERALISTE">Généraliste</option>
+                <option value="CARDIOLOGIE">Cardiologie</option>
+                <option value="DERMATOLOGIE">Dermatologie</option>
+                <option value="PEDIATRIE">Pédiatrie</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Prestation *</label>
+            <select name="prestation" required>
+                <option value="">-- Choisir --</option>
+                <option value="CONSULTATION">Consultation</option>
+                <option value="CONTROLE">Contrôle</option>
+                <option value="URGENCE">Urgence</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Date souhaitée *</label>
+            <input type="date" name="dateSouhaitee" required>
+        </div>
+
+        <div class="form-group">
+            <label>Heure souhaitée *</label>
+            <input type="time" name="heureSouhaitee" required>
+        </div>
+
+        <div class="form-group">
+            <label>Motif (optionnel)</label>
+            <textarea name="motif" placeholder="Décrivez brièvement votre motif..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Envoyer la demande</button>
+    </form>
+</div>
+{% endblock %}
+
